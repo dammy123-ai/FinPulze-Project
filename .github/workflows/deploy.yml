@@ -30,16 +30,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check secrets are shaped correctly
-        env:
-          HOST: ${{ secrets.EC2_HOST }}
-          USER_NAME: ${{ secrets.EC2_USER }}
-          KEY: ${{ secrets.EC2_SSH_KEY }}
-        run: |
-          echo "host length: ${#HOST} (expected 14)"
-          echo "user length: ${#USER_NAME} (expected 6)"
-          echo "key lines: $(printf '%s\n' "$KEY" | wc -l) (expected 7)"
-          printf '%s\n' "$KEY" | head -1 | cut -c1-20
 
       - name: Copy files to EC2 (SCP)
         uses: appleboy/scp-action@v0.1.7

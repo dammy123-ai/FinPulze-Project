@@ -35,7 +35,7 @@ def dashboard():
     <html>
     <head><title>FinPulze Dashboard</title></head>
     <body style="font-family:sans-serif;max-width:640px;margin:60px auto">
-      <h1>FinPulze Payments Dashboard</h1>
+      <h1>FinPulze Payments Dashboard v2</h1>
       <p>Multi-currency gateway: USD, CAD, GHS, NGN</p>
       <ul>
         <li>API status: <b>Online</b></li>
