@@ -42,6 +42,13 @@ jobs:
           printf '%s\n' "$KEY" | head -1 | cut -c1-20
 
       - name: Copy files to EC2 (SCP)
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          source: "Dockerfile,docker-compose.yml,requirements.txt,.dockerignore,app"
+          target: /home/ubuntu/app
 
       - name: Rebuild and restart containers (SSH)
         uses: appleboy/ssh-action@v1.0.3
