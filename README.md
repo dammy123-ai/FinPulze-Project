@@ -16,16 +16,16 @@ Live site: https://finpulze-dammy.duckdns.org
 
 | # | Deliverable | Evidence |
 |---|---|---|
-| D1 | Infrastructure as code | `terraform/` and `docs/screenshots/d1-terraform-apply.png` |
-| D2 | Secrets in a locked-down `.env` | `d2-env-permissions.png` (mode `-rw-------`, values hidden) |
-| D3 | HTTPS with a valid certificate | `d3-https.png`, `d3-certbot.png`; HTTP returns a 301 redirect |
-| D4 | App and DB not exposed publicly | `d4-ss-listening.png` (127.0.0.1 only), `d4-compose-ps.png` |
-| D5 | Automated file copy | Green run in the Actions tab (`d5-d6-pipeline-green.png`) |
-| D6 | Automated rebuild and restart | Dashboard heading changed after a push with no manual server access |
-| D7 | CPU alarm | `d7-cloudwatch-alarm.png` (state OK, London region) |
-| D8 | Database backups in S3 | `d8-s3-backups.png` |
-| D9 | 12-hour schedule | `d9-crontab.png`; unattended files at 00:00 and 12:00 UTC (`d9-scheduled-backups.png`) |
-| D10 | Security gate | `d10-trivy-blocked.png` (CVE-2020-14343 found, deploy skipped), then a green revert |
+| D1 | Infrastructure as code | `terraform/` code; `docs/evidence/d1-terraform.txt` (plan shows no drift, plus outputs) |
+| D2 | Secrets in a locked-down `.env` | `docs/evidence/d2-d4-server-state.txt` (mode `-rw-------`, values hidden) |
+| D3 | HTTPS with a valid certificate | `docs/evidence/d3-certbot.txt`, `docs/evidence/d3-https-curl.txt` (301 redirect, trusted HTTPS health check) |
+| D4 | App and DB not exposed publicly | `docs/evidence/d4-listening.txt` (127.0.0.1 only), `docs/evidence/d4-external-timeout.txt` (outside connection times out), `docs/evidence/d2-d4-server-state.txt` |
+| D5 | Automated file copy | [Actions runs](https://github.com/dammy123-ai/FinPulze-Project/actions): green runs copy files by SCP |
+| D6 | Automated rebuild and restart | Same runs; the dashboard heading changed to "v2" after a push, with no manual server access |
+| D7 | CPU alarm | `docs/screenshots/d7-cloudwatch-alarm.png` (state OK, CPU > 80% rule) |
+| D8 | Database backups in S3 | `docs/evidence/d8-d9-s3-backups.txt` (timestamped dumps) |
+| D9 | 12-hour schedule | `docs/evidence/d9-crontab.txt`; unattended files at 00:00 and 12:00 UTC on 2026-12-23 in `d8-d9-s3-backups.txt` |
+| D10 | Security gate | Actions run "TEST: add vulnerable dependency to prove Trivy gate": Trivy found CVE-2020-14343 (CRITICAL) and the deploy job was skipped; the revert run is green |
 
 ## Key decisions
 

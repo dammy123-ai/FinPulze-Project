@@ -1,0 +1,11 @@
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Found the following certs:
+  Certificate Name: finpulze-dammy.duckdns.org
+    Serial Number: 66ab392558539e90ae29ba906a25c2035ab
+    Key Type: ECDSA
+    Domains: finpulze-dammy.duckdns.org
+    Expiry Date: 2027-03-17 20:10:53+00:00 (VALID: 83 days)
+    Certificate Path: /etc/letsencrypt/live/finpulze-dammy.duckdns.org/fullchain.pem
+    Private Key Path: /etc/letsencrypt/live/finpulze-dammy.duckdns.org/privkey.pem
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

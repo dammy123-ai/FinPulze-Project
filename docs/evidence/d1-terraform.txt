@@ -1,0 +1,20 @@
+data.aws_ami.ubuntu: Reading...
+aws_key_pair.key: Refreshing state... [id=finpulze-key]
+aws_iam_role.ec2_role: Refreshing state... [id=finpulze-ec2-role]
+aws_s3_bucket.backups: Refreshing state... [id=finpulze-backups-dammy-2026]
+aws_security_group.web: Refreshing state... [id=sg-011bd3d70e090350e]
+data.aws_ami.ubuntu: Read complete after 1s [id=ami-0d1eb264ab4a6d9b2]
+aws_iam_instance_profile.profile: Refreshing state... [id=finpulze-profile]
+aws_s3_bucket_public_access_block.backups: Refreshing state... [id=finpulze-backups-dammy-2026]
+aws_iam_role_policy.s3_backup: Refreshing state... [id=finpulze-ec2-role:finpulze-s3-backup]
+aws_instance.server: Refreshing state... [id=i-05e67843ccac47b65]
+aws_eip.ip: Refreshing state... [id=eipalloc-0c21b80ad59226335]
+aws_cloudwatch_metric_alarm.cpu: Refreshing state... [id=finpulze-cpu-high]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+
+bucket = "finpulze-backups-dammy-2026"
+public_ip = "18.171.131.100"

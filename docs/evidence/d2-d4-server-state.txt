@@ -1,0 +1,10 @@
+NAME           IMAGE                                                                     COMMAND                  SERVICE   CREATED        STATUS                  PORTS
+finpulze_api   sha256:a3740086011e9d58fa9d897cfc528d764a5f937b5bf0cbbdd471c92611b88875   "uvicorn app.main:ap…"   api       24 hours ago   Up 24 hours             127.0.0.1:8000->8000/tcp
+finpulze_db    postgres:16                                                               "docker-entrypoint.s…"   db        6 days ago     Up 25 hours (healthy)   127.0.0.1:5432->5432/tcp
+
+-rw------- 1 ubuntu ubuntu 252 Dec 11 20:07 .env
+POSTGRES_USER=<hidden>
+POSTGRES_PASSWORD=<hidden>
+POSTGRES_DB=<hidden>
+DATABASE_URL=<hidden>
+PAYMENT_GATEWAY_SECRET=<hidden>

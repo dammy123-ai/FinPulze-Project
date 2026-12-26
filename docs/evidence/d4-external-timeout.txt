@@ -1,0 +1,2 @@
+curl: (28) Connection timed out after 5000 milliseconds
+curl exit code: 28 (28 = timed out)
