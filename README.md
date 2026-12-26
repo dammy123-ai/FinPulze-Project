@@ -6,7 +6,7 @@ Live site: https://finpulze-dammy.duckdns.org
 
 ## Architecture
 
-- **Infrastructure (Terraform, `terraform/`)**: EC2 (Ubuntu 24.04, t3.small) in eu-west-2, Elastic IP, security group (22, 80, 443 only), S3 backup bucket with public access blocked, IAM instance role, CloudWatch CPU alarm.
+- **Infrastructure (Terraform, [terraform/](terraform/))**: EC2 (Ubuntu 24.04, t3.small) in eu-west-2, Elastic IP, security group (22, 80, 443 only), S3 backup bucket with public access blocked, IAM instance role, CloudWatch CPU alarm.
 - **Application**: FastAPI container and PostgreSQL 16 container, run by Docker Compose. Both ports are bound to `127.0.0.1` on the host.
 - **Edge**: Nginx reverse proxy on the host terminates TLS using a Let's Encrypt certificate (Certbot, auto-renewing) for a DuckDNS domain.
 - **Disaster recovery**: `scripts/backup.sh` runs `pg_dump`, compresses it and uploads a timestamped file to S3. Cron runs it at 00:00 and 12:00 UTC.
@@ -16,15 +16,15 @@ Live site: https://finpulze-dammy.duckdns.org
 
 | # | Deliverable | Evidence |
 |---|---|---|
-| D1 | Infrastructure as code | `terraform/` code; `docs/evidence/d1-terraform.txt` (plan shows no drift, plus outputs) |
-| D2 | Secrets in a locked-down `.env` | `docs/evidence/d2-d4-server-state.txt` (mode `-rw-------`, values hidden) |
-| D3 | HTTPS with a valid certificate | `docs/evidence/d3-certbot.txt`, `docs/evidence/d3-https-curl.txt` (301 redirect, trusted HTTPS health check) |
-| D4 | App and DB not exposed publicly | `docs/evidence/d4-listening.txt` (127.0.0.1 only), `docs/evidence/d4-external-timeout.txt` (outside connection times out), `docs/evidence/d2-d4-server-state.txt` |
+| D1 | Infrastructure as code | [terraform/](terraform/) code; [docs/evidence/d1-terraform.txt](docs/evidence/d1-terraform.txt) (plan shows no drift, plus outputs) |
+| D2 | Secrets in a locked-down `.env` | [docs/evidence/d2-d4-server-state.txt](docs/evidence/d2-d4-server-state.txt) (mode `-rw-------`, values hidden) |
+| D3 | HTTPS with a valid certificate | [docs/evidence/d3-certbot.txt](docs/evidence/d3-certbot.txt), [docs/evidence/d3-https-curl.txt](docs/evidence/d3-https-curl.txt) (301 redirect, trusted HTTPS health check) |
+| D4 | App and DB not exposed publicly | [docs/evidence/d4-listening.txt](docs/evidence/d4-listening.txt) (127.0.0.1 only), [docs/evidence/d4-external-timeout.txt](docs/evidence/d4-external-timeout.txt) (outside connection times out), [docs/evidence/d2-d4-server-state.txt](docs/evidence/d2-d4-server-state.txt) |
 | D5 | Automated file copy | [Actions runs](https://github.com/dammy123-ai/FinPulze-Project/actions): green runs copy files by SCP |
 | D6 | Automated rebuild and restart | Same runs; the dashboard heading changed to "v2" after a push, with no manual server access |
-| D7 | CPU alarm | `docs/screenshots/d7-cloudwatch-alarm.png` (state OK, CPU > 80% rule) |
-| D8 | Database backups in S3 | `docs/evidence/d8-d9-s3-backups.txt` (timestamped dumps) |
-| D9 | 12-hour schedule | `docs/evidence/d9-crontab.txt`; unattended files at 00:00 and 12:00 UTC on 2026-12-23 in `d8-d9-s3-backups.txt` |
+| D7 | CPU alarm | [docs/screenshots/d7-cloudwatch-alarm.png](docs/screenshots/d7-cloudwatch-alarm.png) (state OK, CPU > 80% rule) |
+| D8 | Database backups in S3 | [docs/evidence/d8-d9-s3-backups.txt](docs/evidence/d8-d9-s3-backups.txt) (timestamped dumps) |
+| D9 | 12-hour schedule | [docs/evidence/d9-crontab.txt](docs/evidence/d9-crontab.txt); unattended files at 00:00 and 12:00 UTC on 2026-12-23 in [d8-d9-s3-backups.txt](docs/evidence/d8-d9-s3-backups.txt) |
 | D10 | Security gate | Actions run "TEST: add vulnerable dependency to prove Trivy gate": Trivy found CVE-2020-14343 (CRITICAL) and the deploy job was skipped; the revert run is green |
 
 ## Key decisions
